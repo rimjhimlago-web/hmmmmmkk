@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Arushi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+}
+
+/* -------- PAGE SYSTEM -------- */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  color:#fff;
+  transform:translateX(100%);
+  transition:transform .6s ease;
+}
+.page.active{transform:translateX(0);}
+.page.prev{transform:translateX(-100%);}
+
+.content{max-width:900px;}
+
+h1{
+  color:#ff4d6d;
+  margin-bottom:20px;
+  text-shadow:0 0 20px #ff4d6d;
+}
+p{
+  font-size:18px;
+  line-height:1.9;
+}
+
+/* -------- BUTTONS -------- */
+.nav{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 30px;
+  z-index:5;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.next{background:#ff4d6d;color:#fff;}
+.back{background:#fff;color:#000;}
+.yes{background:#00ff99;color:#000;}
+
+.no{
+  position:absolute;
+  background:#ff4d4d;
+  color:#fff;
+}
+
+/* -------- RAIN -------- */
+.rain span{
+  position:fixed;
+  top:-40px;
+  font-size:26px;
+  animation:fall linear forwards;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="rain"></div>
+
+<!-- PAGE 1 : QUESTION -->
+<div class="page active">
+  <div class="content">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <br>
+    <button class="yes" onclick="next()">YES 💖</button>
+    <button class="no" id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="content">
+    <p>
+      You came into my life quietly<br>
+      You stayed without forcing anything<br>
+      Your presence feels calm and warm<br>
+      Your smile feels honest and safe<br>
+      I didn’t expect this feeling<br>
+      I didn’t plan these emotions<br>
+      It just happened naturally<br>
+      Slowly, softly, truly<br>
+      No drama, no lies<br>
+      Just something real
+    </p>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="content">
+    <p>
+      I like the way you exist<br>
+      I like the way you listen<br>
+      I like your calm energy<br>
+      I like your simple thoughts<br>
+      You don’t try to impress<br>
+      You don’t pretend to be perfect<br>
+      You are just you<br>
+      And that feels enough<br>
+      That feels rare<br>
+      That feels special
+    </p>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="content">
+    <p>
+      This is not a promise of forever<br>
+      This is not a dramatic confession<br>
+      This is just honesty<br>
+      This is just respect<br>
+      This is just a feeling<br>
+      That feels pure<br>
+      That feels calm<br>
+      That feels right<br>
+      Without pressure<br>
+      Without expectations
+    </p>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="content">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p>
+      Whatever your answer is<br>
+      I respect it<br>
+      I accept it<br>
+      Thank you for reading<br>
+      Thank you for your time<br>
+      Thank you for your presence<br>
+      This was honest<br>
+      This was real<br>
+      This was from the heart<br>
+      Always
+    </p>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="back" onclick="prev()">⬅ Back</button>
+  <button class="next" onclick="next()">Next ➜</button>
+</div>
+
+<script>
+/* PAGE CONTROL */
+const pages=document.querySelectorAll('.page');
+let i=0;
+
+function update(){
+  pages.forEach((p,idx)=>{
+    p.classList.remove('active','prev');
+    if(idx<i) p.classList.add('prev');
+    if(idx===i) p.classList.add('active');
+  });
+}
+function next(){ if(i<pages.length-1){i++;update();}}
+function prev(){ if(i>0){i--;update();}}
+
+/* NO BUTTON BHAGTA HAI */
+const noBtn=document.getElementById('noBtn');
+noBtn.addEventListener('mouseover',()=>{
+  noBtn.style.left=Math.random()*(window.innerWidth-120)+'px';
+  noBtn.style.top=Math.random()*(window.innerHeight-60)+'px';
+});
+
+/* RAIN – STRONG & VISIBLE */
+setInterval(()=>{
+  const s=document.createElement('span');
+  s.innerHTML=Math.random()>0.5?'❤️':'🌹';
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),7000);
+},250);
+</script>
+
+</body>
+</html>
